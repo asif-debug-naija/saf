@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Assignment Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <h1>School Assignment Tracker</h1>
+        <p>Manage Your Academic Tasks</p>
+    </header>
+
+    <main class="container">
+        <section class="form-section">
+            <form id="assignmentForm" class="assignment-form">
+                <div class="form-group">
+                    <label for="title">Assignment Title</label>
+                    <input type="text" id="title" required placeholder="e.g., Algebra Homework">
+                </div>
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <select id="subject" required>
+                        <option value="">Select Subject</option>
+                        <option value="Math">Math</option>
+                        <option value="English">English</option>
+                        <option value="Science">Science</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="dueDate">Due Date</label>
+                    <input type="date" id="dueDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="status">Status</label>
+                    <select id="status" required>
+                        <option value="">Select Status</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M12 4v16m8-8H4" stroke-width="2"/>
+                    </svg>
+                    Add Assignment
+                </button>
+            </form>
+        </section>
+
+        <section class="filter-section">
+            <div class="filter-buttons">
+                <button class="btn btn-filter" data-filter="all">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M3 6h18M9 12h12M15 18h6" stroke-width="2"/>
+                    </svg>
+                    Show All
+                </button>
+                <button class="btn btn-filter" data-filter="Math">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M4 4h16v16H4V4zm4 8h8M8 8v8" stroke-width="2"/>
+                    </svg>
+                    Show Math
+                </button>
+                <button class="btn btn-filter" data-filter="English">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M4 4h16v16H4V4zm4 4h8M8 12h8M8 16h8" stroke-width="2"/>
+                    </svg>
+                    Show English
+                </button>
+                <button class="btn btn-filter" data-filter="Science">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M12 3v18M3 12h18" stroke-width="2"/>
+                    </svg>
+                    Show Science
+                </button>
+                <button class="btn btn-filter" data-filter="Pending">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-width="2"/>
+                    </svg>
+                    Show Pending
+                </button>
+            </div>
+            <div class="pending-count">
+                Pending Assignments: <span id="pendingCount">0</span>
+            </div>
+        </section>
+
+        <section class="assignments-section">
+            <table class="assignments-table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Subject</th>
+                        <th>Due Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="assignmentsList"></tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
